@@ -1,4 +1,512 @@
-/* Estilos iniciales del proyecto AlertaCiudadana */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
 body {
-  font-family: Arial, sans-serif;
+  max-width: 100%;
+  overflow-x: hidden;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background-color: #f1f5f9;
+  color: #0f172a;
+  line-height: 1.5;
+}
+
+/* Encabezado y navegación */
+.topbar {
+  background-color: #161d2f;
+  color: #ffffff;
+  border-bottom: 1px solid #293548;
+}
+
+.brand-wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0.75rem 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.sos-badge {
+  background-color: #dc2626;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.8rem;
+  padding: 0.3rem 0.5rem;
+  border-radius: 4px;
+  letter-spacing: 0.05em;
+}
+
+.brand h1 {
+  font-size: 1.15rem;
+  line-height: 1.2;
+}
+
+.subtitle {
+  font-size: 0.78rem;
+  color: #cbd5e1;
+}
+
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.nav-menu a {
+  color: #e2e8f0;
+  text-decoration: none;
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.nav-menu a:hover {
+  color: #ffffff;
+  text-decoration: underline;
+}
+
+.nav-menu a.btn-alerta {
+  background-color: #dc2626;
+  color: #ffffff;
+  padding: 0.45rem 0.85rem;
+  border-radius: 4px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.nav-menu a.btn-alerta:hover {
+  background-color: #b91c1c;
+}
+
+/* Hero principal con fondo de patrulla policial */
+.hero {
+  background: linear-gradient(90deg, rgba(15, 23, 42, 0.92) 0%, rgba(15, 23, 42, 0.75) 55%, rgba(15, 23, 42, 0.5) 100%),
+              url('img/banner-policia.jpg') no-repeat center center;
+  background-size: cover;
+  color: #ffffff;
+  padding: 3.5rem 1.25rem;
+  border-bottom: 3px solid #eab308;
+}
+
+.hero-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.hero h2 {
+  font-size: 2.1rem;
+  max-width: 720px;
+  line-height: 1.15;
+  margin-bottom: 0.6rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.hero-lead {
+  font-size: 0.98rem;
+  color: #facc15;
+  margin-bottom: 1.5rem;
+  font-weight: 600;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-block;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 0.85rem;
+  padding: 0.65rem 1.15rem;
+  border-radius: 4px;
+}
+
+.btn-amarillo {
+  background-color: #facc15;
+  color: #0f172a;
+}
+
+.btn-amarillo:hover {
+  background-color: #eab308;
+}
+
+.btn-oscuro {
+  background-color: transparent;
+  color: #ffffff;
+  border: 1.5px solid #ffffff;
+}
+
+.btn-oscuro:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* Contenedor principal */
+.contenedor-principal {
+  max-width: 1180px;
+  margin: 1.5rem auto;
+  padding: 0 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.layout-casos {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+/* Panel lateral de filtros */
+.panel-filtro {
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 1rem;
+}
+
+.panel-filtro h2 {
+  font-size: 0.9rem;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.85rem;
+  color: #0f172a;
+}
+
+.filtro-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.campo label,
+.campo-grupo legend {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #475569;
+  text-transform: uppercase;
+}
+
+.campo input,
+.campo select {
+  width: 100%;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  font-size: 0.88rem;
+  background-color: #ffffff;
+  color: #0f172a;
+}
+
+.btn-buscar {
+  background-color: #1e3a8a;
+  color: #ffffff;
+  border: none;
+  padding: 0.55rem 0.75rem;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.btn-buscar:hover {
+  background-color: #1d4ed8;
+}
+
+.campo-grupo {
+  border: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.campo-grupo label {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 400;
+  text-transform: none;
+  color: #1e293b;
+  cursor: pointer;
+}
+
+.btn-limpiar {
+  background-color: #e2e8f0;
+  color: #0f172a;
+  border: none;
+  padding: 0.45rem 0.7rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-limpiar:hover {
+  background-color: #cbd5e1;
+}
+
+/* Sección de casos activos */
+.seccion-casos {
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 1.15rem;
+}
+
+.encabezado-casos h2 {
+  font-size: 1.05rem;
+  color: #0f172a;
+}
+
+.meta-casos {
+  font-size: 0.82rem;
+  color: #64748b;
+  margin-top: 0.2rem;
+}
+
+.mensaje-estado {
+  font-size: 0.85rem;
+  color: #1e3a8a;
+  margin-top: 0.5rem;
+  min-height: 1.2rem;
+}
+
+.grid-casos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+  margin-top: 0.75rem;
+}
+
+.tarjeta-caso {
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 0.75rem;
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-start;
+  background-color: #ffffff;
+}
+
+.contenedor-foto {
+  width: 64px;
+  height: 80px;
+  border-radius: 4px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background-color: #e2e8f0;
+  border: 1px solid #cbd5e1;
+}
+
+.foto-caso-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.datos-caso h3 {
+  font-size: 0.82rem;
+  line-height: 1.25;
+  margin-bottom: 0.25rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.badge {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 0.15rem 0.45rem;
+  border-radius: 3px;
+  margin-bottom: 0.35rem;
+}
+
+.badge-activa {
+  background-color: #fee2e2;
+  color: #b91c1c;
+}
+
+.badge-encontrado {
+  background-color: #dcfce7;
+  color: #15803d;
+}
+
+.datos-caso p {
+  font-size: 0.75rem;
+  color: #475569;
+  line-height: 1.35;
+}
+
+.contacto-caso {
+  margin-top: 0.25rem;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+/* Guía rápida */
+.guia-rapida {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid #e2e8f0;
+}
+
+.guia-rapida h3 {
+  font-size: 0.95rem;
+  margin-bottom: 0.65rem;
+}
+
+.guia-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.guia-item {
+  border: 1px solid #e2e8f0;
+  border-radius: 5px;
+  padding: 0.65rem;
+  background-color: #f8fafc;
+}
+
+.guia-item strong {
+  display: block;
+  font-size: 0.82rem;
+  margin-bottom: 0.25rem;
+}
+
+.guia-item p {
+  font-size: 0.76rem;
+  color: #475569;
+}
+
+/* Sección reportar caso */
+.seccion-reporte {
+  background-color: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 1.25rem;
+}
+
+.seccion-reporte h2 {
+  font-size: 1.1rem;
+  margin-bottom: 0.25rem;
+}
+
+.form-reporte {
+  margin-top: 0.9rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.btn-enviar-reporte {
+  grid-column: 1 / -1;
+  justify-self: start;
+  background-color: #dc2626;
+  color: #ffffff;
+  border: none;
+  padding: 0.6rem 1.1rem;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.btn-enviar-reporte:hover {
+  background-color: #b91c1c;
+}
+
+.mensaje-validacion {
+  margin-top: 0.85rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.msg-error {
+  color: #b91c1c;
+}
+
+.msg-exito {
+  color: #15803d;
+}
+
+/* Pie de página */
+footer {
+  max-width: 1180px;
+  margin: 1.5rem auto 2rem;
+  padding: 0.85rem 1.25rem;
+  font-size: 0.85rem;
+  color: #475569;
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+/* Diseño adaptable */
+@media (max-width: 900px) {
+  .layout-casos {
+    grid-template-columns: 1fr;
+  }
+
+  .grid-casos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .brand-wrap {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .nav-menu {
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.45rem;
+  }
+
+  .nav-menu a {
+    display: block;
+    background-color: #1e293b;
+    padding: 0.5rem 0.75rem;
+    border-radius: 4px;
+  }
+
+  .hero h2 {
+    font-size: 1.45rem;
+  }
+
+  .grid-casos,
+  .guia-grid,
+  .form-reporte {
+    grid-template-columns: 1fr;
+  }
+
+  footer {
+    flex-direction: column;
+  }
 }
