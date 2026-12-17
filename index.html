@@ -76,14 +76,43 @@
 
       <section id="casos" class="seccion-casos">
         <div class="encabezado-casos">
-          <h2>PERSONAS DESAPARECIDAS — CASOS ACTIVOS</h2>
-          <p id="contador-casos" class="meta-casos">Mostrando casos registrados • Alertas recientes</p>
+          <div>
+            <h2>PERSONAS DESAPARECIDAS — CASOS ACTIVOS</h2>
+            <p id="contador-casos" class="meta-casos">Mostrando casos registrados • Alertas recientes</p>
+          </div>
+
+          <!-- Contador en vivo -->
+          <div class="contador-vivo" aria-label="Resumen de casos">
+            <div class="contador-box">
+              <strong id="total-casos">0</strong>
+              <span>Total</span>
+            </div>
+            <div class="contador-box contador-activo">
+              <strong id="casos-activos">0</strong>
+              <span>Activos</span>
+            </div>
+            <div class="contador-box contador-encontrado">
+              <strong id="casos-encontrados">0</strong>
+              <span>Encontrados</span>
+            </div>
+          </div>
         </div>
 
         <p id="mensaje-filtro" class="mensaje-estado" aria-live="polite"></p>
 
         <div id="grid-casos" class="grid-casos">
-          <article class="tarjeta-caso" data-nombre="mateo quispe mamani" data-estado="BÚSQUEDA ACTIVA" data-grupo-edad="adulto" data-lugar="cochabamba">
+          <article
+            class="tarjeta-caso"
+            data-nombre="mateo quispe mamani"
+            data-titulo="MATEO QUISPE MAMANI"
+            data-estado="BÚSQUEDA ACTIVA"
+            data-edad="19"
+            data-grupo-edad="adulto"
+            data-lugar="Cochabamba"
+            data-fecha="04/12/2026"
+            data-contacto="110 / 122"
+            data-descripcion="Edad: 19 años • Cochabamba • 04/12/2026. Contacto: 110 / 122."
+          >
             <div class="contenedor-foto">
               <img src="img/mateo.jpg" alt="Foto de Mateo Quispe Mamani" class="foto-caso-img" />
             </div>
@@ -92,10 +121,25 @@
               <span class="badge badge-activa">BÚSQUEDA ACTIVA</span>
               <p>Edad: 19 años • Cochabamba • 04/12/2026</p>
               <p class="contacto-caso">Contacto: 110 / 122</p>
+              <div class="acciones-caso">
+                <button type="button" class="btn-accion btn-detalle">Ver detalles</button>
+                <button type="button" class="btn-accion btn-encontrado">Marcar encontrado</button>
+              </div>
             </div>
           </article>
 
-          <article class="tarjeta-caso" data-nombre="valeria rojas salazar" data-estado="BÚSQUEDA ACTIVA" data-grupo-edad="adulto" data-lugar="quillacollo">
+          <article
+            class="tarjeta-caso"
+            data-nombre="valeria rojas salazar"
+            data-titulo="VALERIA ROJAS SALAZAR"
+            data-estado="BÚSQUEDA ACTIVA"
+            data-edad="27"
+            data-grupo-edad="adulto"
+            data-lugar="Quillacollo"
+            data-fecha="06/12/2026"
+            data-contacto="110 / 122"
+            data-descripcion="Edad: 27 años • Quillacollo • 06/12/2026. Contacto: 110 / 122."
+          >
             <div class="contenedor-foto">
               <img src="img/valeria.jpg" alt="Foto de Valeria Rojas Salazar" class="foto-caso-img" />
             </div>
@@ -104,10 +148,25 @@
               <span class="badge badge-activa">BÚSQUEDA ACTIVA</span>
               <p>Edad: 27 años • Quillacollo • 06/12/2026</p>
               <p class="contacto-caso">Contacto: 110 / 122</p>
+              <div class="acciones-caso">
+                <button type="button" class="btn-accion btn-detalle">Ver detalles</button>
+                <button type="button" class="btn-accion btn-encontrado">Marcar encontrado</button>
+              </div>
             </div>
           </article>
 
-          <article class="tarjeta-caso" data-nombre="lucía fernández arce" data-estado="ENCONTRADO" data-grupo-edad="menor" data-lugar="sacaba">
+          <article
+            class="tarjeta-caso"
+            data-nombre="lucía fernández arce"
+            data-titulo="LUCÍA FERNÁNDEZ ARCE"
+            data-estado="ENCONTRADO"
+            data-edad="15"
+            data-grupo-edad="menor"
+            data-lugar="Sacaba"
+            data-fecha=""
+            data-contacto="110 / 122"
+            data-descripcion="Edad: 15 años • Sacaba. Contacto: 110 / 122. Caso resuelto."
+          >
             <div class="contenedor-foto">
               <img src="img/lucia.jpg" alt="Foto de Lucía Fernández Arce" class="foto-caso-img" />
             </div>
@@ -116,10 +175,25 @@
               <span class="badge badge-encontrado">ENCONTRADO</span>
               <p>Edad: 15 años • Sacaba</p>
               <p class="contacto-caso">Contacto: 110 / 122</p>
+              <div class="acciones-caso">
+                <button type="button" class="btn-accion btn-detalle">Ver detalles</button>
+                <button type="button" class="btn-accion btn-encontrado" disabled>Encontrado</button>
+              </div>
             </div>
           </article>
 
-          <article class="tarjeta-caso" data-nombre="sergio gómez" data-estado="BÚSQUEDA ACTIVA" data-grupo-edad="adulto" data-lugar="cochabamba">
+          <article
+            class="tarjeta-caso"
+            data-nombre="sergio gómez"
+            data-titulo="SERGIO GÓMEZ"
+            data-estado="BÚSQUEDA ACTIVA"
+            data-edad="34"
+            data-grupo-edad="adulto"
+            data-lugar="Cochabamba"
+            data-fecha=""
+            data-contacto="110 / 122"
+            data-descripcion="Edad: 34 años • Cochabamba. Contacto: 110 / 122."
+          >
             <div class="contenedor-foto">
               <img src="img/sergio.jpg" alt="Foto de Sergio Gómez" class="foto-caso-img" />
             </div>
@@ -128,10 +202,25 @@
               <span class="badge badge-activa">BÚSQUEDA ACTIVA</span>
               <p>Edad: 34 años • Cochabamba</p>
               <p class="contacto-caso">Contacto: 110 / 122</p>
+              <div class="acciones-caso">
+                <button type="button" class="btn-accion btn-detalle">Ver detalles</button>
+                <button type="button" class="btn-accion btn-encontrado">Marcar encontrado</button>
+              </div>
             </div>
           </article>
 
-          <article class="tarjeta-caso" data-nombre="camila sánchez" data-estado="BÚSQUEDA ACTIVA" data-grupo-edad="adulto" data-lugar="cercado">
+          <article
+            class="tarjeta-caso"
+            data-nombre="camila sánchez"
+            data-titulo="CAMILA SÁNCHEZ"
+            data-estado="BÚSQUEDA ACTIVA"
+            data-edad="22"
+            data-grupo-edad="adulto"
+            data-lugar="Cercado"
+            data-fecha=""
+            data-contacto="110 / 122"
+            data-descripcion="Edad: 22 años • Cercado. Contacto: 110 / 122."
+          >
             <div class="contenedor-foto">
               <img src="img/camila.jpg" alt="Foto de Camila Sánchez" class="foto-caso-img" />
             </div>
@@ -140,6 +229,10 @@
               <span class="badge badge-activa">BÚSQUEDA ACTIVA</span>
               <p>Edad: 22 años • Cercado</p>
               <p class="contacto-caso">Contacto: 110 / 122</p>
+              <div class="acciones-caso">
+                <button type="button" class="btn-accion btn-detalle">Ver detalles</button>
+                <button type="button" class="btn-accion btn-encontrado">Marcar encontrado</button>
+              </div>
             </div>
           </article>
         </div>
@@ -200,6 +293,25 @@
     <p>Proyecto Integrador PW1 — AlertaCiudadana</p>
     <p>Integrantes: Mariana Olivera Claros</p>
   </footer>
+
+  <!-- Modal de detalles y ficha imprimible -->
+  <div id="modalDetalle" class="modal-backdrop" hidden>
+    <div class="modal-ficha" id="fichaImprimible">
+      <button type="button" id="btnCerrarModal" class="modal-cerrar no-imprimir" aria-label="Cerrar">×</button>
+      <span id="modalEstado" class="badge badge-activa">BÚSQUEDA ACTIVA</span>
+      <h2 id="modalNombre">NOMBRE</h2>
+      <p><strong>Edad:</strong> <span id="modalEdad"></span> años</p>
+      <p><strong>Lugar:</strong> <span id="modalLugar"></span></p>
+      <p><strong>Contacto:</strong> <span id="modalContacto"></span></p>
+      <p id="modalDescripcion" class="modal-desc"></p>
+      <p class="modal-aviso">Si tienes información verificable, comunícate de inmediato con el contacto indicado o al 110 / 122.</p>
+
+      <div class="modal-acciones no-imprimir">
+        <button type="button" id="btnImprimirFicha" class="btn-accion btn-detalle">Imprimir / Guardar PDF</button>
+        <button type="button" id="btnMarcarModal" class="btn-accion btn-encontrado">Marcar encontrado</button>
+      </div>
+    </div>
+  </div>
 
   <script src="main.js"></script>
 </body>

@@ -510,3 +510,163 @@ footer {
     flex-direction: column;
   }
 }
+/* Contador en vivo */
+.encabezado-casos {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.contador-vivo {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.contador-box {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  padding: 0.35rem 0.65rem;
+  text-align: center;
+  min-width: 64px;
+}
+
+.contador-box strong {
+  display: block;
+  font-size: 0.95rem;
+  color: #0b2240;
+}
+
+.contador-box span {
+  font-size: 0.68rem;
+  color: #64748b;
+}
+
+.contador-activo strong {
+  color: #c81e1e;
+}
+
+.contador-encontrado strong {
+  color: #15803d;
+}
+
+/* Botones en tarjetas */
+.acciones-caso {
+  display: flex;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+  margin-top: 0.45rem;
+}
+
+.btn-accion {
+  border: none;
+  border-radius: 4px;
+  padding: 0.28rem 0.52rem;
+  font-size: 0.7rem;
+  font-weight: bold;
+  cursor: pointer;
+  color: #ffffff;
+}
+
+.btn-accion:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-detalle {
+  background-color: #1d4ed8;
+}
+
+.btn-encontrado {
+  background-color: #15803d;
+}
+
+/* Modal y ficha imprimible */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(11, 34, 64, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 200;
+}
+
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.modal-ficha {
+  background: #ffffff;
+  border-radius: 6px;
+  max-width: 500px;
+  width: 100%;
+  padding: 1.4rem;
+  position: relative;
+}
+
+.modal-cerrar {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.8rem;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.modal-ficha h2 {
+  font-size: 1.1rem;
+  color: #0b2240;
+  margin: 0.4rem 0 0.7rem;
+}
+
+.modal-ficha p {
+  font-size: 0.86rem;
+  margin-bottom: 0.35rem;
+}
+
+.modal-desc {
+  color: #334155;
+  margin-top: 0.5rem;
+}
+
+.modal-aviso {
+  margin-top: 0.8rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid #cbd5e1;
+  font-size: 0.78rem;
+  font-weight: bold;
+  color: #0b2240;
+}
+
+.modal-acciones {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #fichaImprimible,
+  #fichaImprimible * {
+    visibility: visible;
+  }
+  #fichaImprimible {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    max-width: 100%;
+    border: 2px solid #0b2240;
+  }
+  .no-imprimir {
+    display: none !important;
+  }
+}
