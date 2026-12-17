@@ -5,256 +5,201 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AlertaCiudadana — Búsqueda y Difusión de Personas Desaparecidas</title>
   <link rel="stylesheet" href="estilos.css" />
+  <link rel="icon" href="img/icono.png" />
 </head>
 <body>
-  <header class="encabezado">
-    <div class="contenedor nav-flex">
-      <a href="#inicio" class="logo">
-        <span class="logo-badge">SOS</span>
-        AlertaCiudadana
-      </a>
-      <nav class="menu">
+  <header class="topbar">
+    <div class="brand-wrap">
+      <div class="brand">
+        <span class="sos-badge">SOS</span>
+        <div>
+          <h1>AlertaCiudadana</h1>
+          <p class="subtitle">Portal de Búsqueda y Difusión de Personas Desaparecidas</p>
+        </div>
+      </div>
+      <nav class="nav-menu" aria-label="Navegación principal">
         <a href="#inicio">Inicio</a>
-        <a href="#casos">Casos activos</a>
-        <a href="#reportar">Reportar caso</a>
-        <a href="#emergencias">Guía y emergencias</a>
+        <a href="#casos">Casos Activos</a>
+        <a href="#reportar">Reportar Caso</a>
+        <a href="#guia">Guía y Emergencias</a>
+        <a href="#reportar" class="btn-alerta">Reportar Alerta</a>
       </nav>
     </div>
   </header>
 
-  <main>
-    <!-- Inicio / Hero -->
-    <section id="inicio" class="hero">
-      <div class="contenedor hero-contenido">
-        <h1>Unidos para encontrarlos</h1>
-        <p>
-          Portal comunitario de búsqueda, difusión y reporte rápido de personas desaparecidas.
-          Cada minuto y cada dato compartido cuenta.
-        </p>
-        <div class="hero-botones">
-          <a href="#reportar" class="btn btn-primario">Reportar una desaparición</a>
-          <a href="#casos" class="btn btn-secundario">Ver casos activos</a>
-        </div>
+  <section id="inicio" class="hero">
+    <div class="hero-inner">
+      <h2>¿TIENES INFORMACIÓN SOBRE PERSONAS DESAPARECIDAS?</h2>
+      <p class="hero-lead">Red Comunitaria de Búsqueda — Cada minuto cuenta para reunir a una familia</p>
+      <div class="hero-actions">
+        <a href="#reportar" class="btn btn-amarillo">CONTACTO / REPORTAR</a>
+        <a href="#casos" class="btn btn-oscuro">Ver Casos Activos</a>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- Casos activos -->
-    <section id="casos" class="seccion">
-      <div class="contenedor">
-        <h2>Casos y alertas recientes</h2>
-        <p class="subtitulo">
-          Consulta las fichas activas, filtra por criterios o abre los detalles para imprimir o compartir la alerta.
-        </p>
-
-        <!-- Contador en vivo -->
-        <div class="resumen-contadores">
-          <div class="contador-item">
-            <span id="totalCasos">0</span>
-            <small>Total de casos</small>
-          </div>
-          <div class="contador-item activo">
-            <span id="casosActivos">0</span>
-            <small>Búsqueda activa</small>
-          </div>
-          <div class="contador-item encontrado">
-            <span id="casosEncontrados">0</span>
-            <small>Encontrados</small>
-          </div>
-        </div>
-
-        <!-- Panel de filtros -->
-        <div class="panel-filtros">
-          <input type="text" id="filtroNombre" placeholder="Buscar por nombre o apellido..." />
-          <select id="filtroEstado">
-            <option value="">Todos los estados</option>
-            <option value="Búsqueda Activa">Búsqueda Activa</option>
-            <option value="Encontrado">Encontrado</option>
-          </select>
-          <select id="filtroEdad">
-            <option value="">Todas las edades</option>
-            <option value="nino">Niños (0–12)</option>
-            <option value="joven">Jóvenes (13–25)</option>
-            <option value="adulto">Adultos (26+)</option>
-          </select>
-          <input type="text" id="filtroLugar" placeholder="Filtrar por lugar o zona..." />
-          <button type="button" id="btnLimpiarFiltros" class="btn btn-secundario">Limpiar filtros</button>
-        </div>
-
-        <p id="contadorVisibles" class="contador-visibles">Mostrando casos...</p>
-
-        <!-- Cuadrícula de casos -->
-        <div id="gridCasos" class="grid-casos">
-          <article
-            class="tarjeta-caso"
-            data-nombre="Mateo Quispe"
-            data-estado="Búsqueda Activa"
-            data-edad="9"
-            data-lugar="Zona Norte, Cochabamba"
-            data-contacto="71234567"
-            data-descripcion="Visto por última vez saliendo de su unidad educativa con mochila azul y chompa ploma."
-          >
-            <div class="tarjeta-cabecera">
-              <span class="etiqueta estado-activo">Búsqueda Activa</span>
-              <span class="edad-tag">9 años</span>
-            </div>
-            <h3>Mateo Quispe</h3>
-            <p class="dato"><strong>Última ubicación:</strong> Zona Norte, Cochabamba</p>
-            <p class="dato"><strong>Contacto:</strong> 71234567</p>
-            <p class="descripcion-corta">
-              Visto por última vez saliendo de su unidad educativa con mochila azul y chompa ploma.
-            </p>
-            <div class="tarjeta-acciones">
-              <button type="button" class="btn btn-primario btn-sm btn-ver-detalle">Ver detalles</button>
-              <button type="button" class="btn btn-encontrado btn-sm btn-marcar-encontrado">Marcar encontrado</button>
-            </div>
-          </article>
-
-          <article
-            class="tarjeta-caso"
-            data-nombre="Lucía Fernández"
-            data-estado="Búsqueda Activa"
-            data-edad="22"
-            data-lugar="Av. América, Cochabamba"
-            data-contacto="76543210"
-            data-descripcion="Vestía pantalón jean oscuro, polera blanca y zapatillas negras. Se dirigía al centro."
-          >
-            <div class="tarjeta-cabecera">
-              <span class="etiqueta estado-activo">Búsqueda Activa</span>
-              <span class="edad-tag">22 años</span>
-            </div>
-            <h3>Lucía Fernández</h3>
-            <p class="dato"><strong>Última ubicación:</strong> Av. América, Cochabamba</p>
-            <p class="dato"><strong>Contacto:</strong> 76543210</p>
-            <p class="descripcion-corta">
-              Vestía pantalón jean oscuro, polera blanca y zapatillas negras. Se dirigía al centro.
-            </p>
-            <div class="tarjeta-acciones">
-              <button type="button" class="btn btn-primario btn-sm btn-ver-detalle">Ver detalles</button>
-              <button type="button" class="btn btn-encontrado btn-sm btn-marcar-encontrado">Marcar encontrado</button>
-            </div>
-          </article>
-
-          <article
-            class="tarjeta-caso es-encontrado"
-            data-nombre="Carlos Mamani"
-            data-estado="Encontrado"
-            data-edad="68"
-            data-lugar="Quillacollo, Cochabamba"
-            data-contacto="Línea 110"
-            data-descripcion="Caso cerrado: la persona fue localizada y ya se encuentra junto a su familia."
-          >
-            <div class="tarjeta-cabecera">
-              <span class="etiqueta estado-encontrado">Encontrado</span>
-              <span class="edad-tag">68 años</span>
-            </div>
-            <h3>Carlos Mamani</h3>
-            <p class="dato"><strong>Última ubicación:</strong> Quillacollo, Cochabamba</p>
-            <p class="dato"><strong>Contacto:</strong> Línea 110</p>
-            <p class="descripcion-corta">
-              Caso cerrado: la persona fue localizada y ya se encuentra junto a su familia.
-            </p>
-            <div class="tarjeta-acciones">
-              <button type="button" class="btn btn-primario btn-sm btn-ver-detalle">Ver detalles</button>
-              <button type="button" class="btn btn-encontrado btn-sm btn-marcar-encontrado" disabled>Encontrado</button>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- Reportar nuevo caso -->
-    <section id="reportar" class="seccion seccion-alterna">
-      <div class="contenedor">
-        <h2>Reportar un nuevo caso</h2>
-        <p class="subtitulo">
-          Completa los datos de prueba para publicar una alerta inmediata en el tablero de casos activos.
-        </p>
-
-        <form id="formReporte" class="formulario-reporte" novalidate>
-          <div class="form-fila">
-            <div class="campo">
-              <label for="repNombre">Nombre completo *</label>
-              <input type="text" id="repNombre" placeholder="Ej: Ana Rojas" required />
-            </div>
-            <div class="campo">
-              <label for="repEdad">Edad (1 a 120) *</label>
-              <input type="number" id="repEdad" min="1" max="120" placeholder="Ej: 17" required />
-            </div>
+  <main class="contenedor-principal">
+    <div class="layout-casos">
+      <aside class="panel-filtro" aria-label="Filtrar búsqueda">
+        <h2>FILTRAR BÚSQUEDA</h2>
+        <form id="form-filtro" class="filtro-form">
+          <div class="campo">
+            <input type="text" id="filtro-nombre" placeholder="Nombre o apellido..." />
           </div>
 
-          <div class="form-fila">
-            <div class="campo">
-              <label for="repLugar">Última ubicación conocida *</label>
-              <input type="text" id="repLugar" placeholder="Ej: Plaza Colón, Cochabamba" required />
-            </div>
-            <div class="campo">
-              <label for="repContacto">Teléfono o contacto *</label>
-              <input type="text" id="repContacto" placeholder="Ej: 70012345" required />
-            </div>
-          </div>
+          <button type="submit" id="btn-buscar" class="btn-buscar">BUSCAR</button>
 
           <div class="campo">
-            <label for="repDescripcion">Descripción y señas particulares</label>
-            <textarea id="repDescripcion" rows="3" placeholder="Ropa que vestía, fecha, hora o cualquier dato útil..."></textarea>
+            <label for="filtro-estado">ESTADO</label>
+            <select id="filtro-estado">
+              <option value="todos">Todos / Búsqueda Activa / Encontrado</option>
+              <option value="BÚSQUEDA ACTIVA">Búsqueda Activa</option>
+              <option value="ENCONTRADO">Encontrado</option>
+            </select>
           </div>
 
-          <button type="submit" class="btn btn-primario">Publicar alerta</button>
-          <div id="mensajeFormulario" class="mensaje-form" hidden></div>
+          <fieldset class="campo-grupo">
+            <legend>EDAD</legend>
+            <label><input type="checkbox" name="edad" value="menor" /> Menor</label>
+            <label><input type="checkbox" name="edad" value="adulto" /> Adulto</label>
+            <label><input type="checkbox" name="edad" value="mayor" /> Mayor</label>
+          </fieldset>
+
+          <div class="campo">
+            <label for="filtro-lugar">LUGAR</label>
+            <input type="text" id="filtro-lugar" placeholder="Ciudad o zona..." />
+          </div>
+
+          <button type="button" id="btn-limpiar" class="btn-limpiar">Limpiar filtros</button>
         </form>
-      </div>
-    </section>
+      </aside>
 
-    <!-- Guía y emergencias -->
-    <section id="emergencias" class="seccion">
-      <div class="contenedor">
-        <h2>Guía rápida y líneas de emergencia</h2>
-        <div class="grid-guia">
-          <div class="guia-card">
-            <h3>1. Actúa de inmediato</h3>
-            <p>No esperes 24 horas para reportar una desaparición. Reúne fotografías recientes y datos de vestimenta.</p>
-          </div>
-          <div class="guia-card">
-            <h3>2. Comunícate con autoridades</h3>
-            <p>Llama a la Policía (<strong>110</strong>) o a la línea de emergencia y registra el caso formalmente.</p>
-          </div>
-          <div class="guia-card">
-            <h3>3. Difunde con responsabilidad</h3>
-            <p>Comparte únicamente información verificada y utiliza fichas imprimibles para zonas cercanas.</p>
+      <section id="casos" class="seccion-casos">
+        <div class="encabezado-casos">
+          <h2>PERSONAS DESAPARECIDAS — CASOS ACTIVOS</h2>
+          <p id="contador-casos" class="meta-casos">Mostrando casos registrados • Alertas recientes</p>
+        </div>
+
+        <p id="mensaje-filtro" class="mensaje-estado" aria-live="polite"></p>
+
+        <div id="grid-casos" class="grid-casos">
+          <article class="tarjeta-caso" data-nombre="mateo quispe mamani" data-estado="BÚSQUEDA ACTIVA" data-grupo-edad="adulto" data-lugar="cochabamba">
+            <div class="contenedor-foto">
+              <img src="img/mateo.jpg" alt="Foto de Mateo Quispe Mamani" class="foto-caso-img" />
+            </div>
+            <div class="datos-caso">
+              <h3>MATEO QUISPE MAMANI</h3>
+              <span class="badge badge-activa">BÚSQUEDA ACTIVA</span>
+              <p>Edad: 19 años • Cochabamba • 04/12/2026</p>
+              <p class="contacto-caso">Contacto: 110 / 122</p>
+            </div>
+          </article>
+
+          <article class="tarjeta-caso" data-nombre="valeria rojas salazar" data-estado="BÚSQUEDA ACTIVA" data-grupo-edad="adulto" data-lugar="quillacollo">
+            <div class="contenedor-foto">
+              <img src="img/valeria.jpg" alt="Foto de Valeria Rojas Salazar" class="foto-caso-img" />
+            </div>
+            <div class="datos-caso">
+              <h3>VALERIA ROJAS SALAZAR</h3>
+              <span class="badge badge-activa">BÚSQUEDA ACTIVA</span>
+              <p>Edad: 27 años • Quillacollo • 06/12/2026</p>
+              <p class="contacto-caso">Contacto: 110 / 122</p>
+            </div>
+          </article>
+
+          <article class="tarjeta-caso" data-nombre="lucía fernández arce" data-estado="ENCONTRADO" data-grupo-edad="menor" data-lugar="sacaba">
+            <div class="contenedor-foto">
+              <img src="img/lucia.jpg" alt="Foto de Lucía Fernández Arce" class="foto-caso-img" />
+            </div>
+            <div class="datos-caso">
+              <h3>LUCÍA FERNÁNDEZ ARCE</h3>
+              <span class="badge badge-encontrado">ENCONTRADO</span>
+              <p>Edad: 15 años • Sacaba</p>
+              <p class="contacto-caso">Contacto: 110 / 122</p>
+            </div>
+          </article>
+
+          <article class="tarjeta-caso" data-nombre="sergio gómez" data-estado="BÚSQUEDA ACTIVA" data-grupo-edad="adulto" data-lugar="cochabamba">
+            <div class="contenedor-foto">
+              <img src="img/sergio.jpg" alt="Foto de Sergio Gómez" class="foto-caso-img" />
+            </div>
+            <div class="datos-caso">
+              <h3>SERGIO GÓMEZ</h3>
+              <span class="badge badge-activa">BÚSQUEDA ACTIVA</span>
+              <p>Edad: 34 años • Cochabamba</p>
+              <p class="contacto-caso">Contacto: 110 / 122</p>
+            </div>
+          </article>
+
+          <article class="tarjeta-caso" data-nombre="camila sánchez" data-estado="BÚSQUEDA ACTIVA" data-grupo-edad="adulto" data-lugar="cercado">
+            <div class="contenedor-foto">
+              <img src="img/camila.jpg" alt="Foto de Camila Sánchez" class="foto-caso-img" />
+            </div>
+            <div class="datos-caso">
+              <h3>CAMILA SÁNCHEZ</h3>
+              <span class="badge badge-activa">BÚSQUEDA ACTIVA</span>
+              <p>Edad: 22 años • Cercado</p>
+              <p class="contacto-caso">Contacto: 110 / 122</p>
+            </div>
+          </article>
+        </div>
+
+        <div id="guia" class="guia-rapida">
+          <h3>Guía de Acción Rápida</h3>
+          <div class="guia-grid">
+            <div class="guia-item">
+              <strong>1. No esperes 24h</strong>
+              <p>Reporta de inmediato ante la autoridad competente y difunde datos verificados.</p>
+            </div>
+            <div class="guia-item">
+              <strong>2. Reúne datos clave</strong>
+              <p>Nombre completo, edad, última ubicación, vestimenta y fecha de desaparición.</p>
+            </div>
+            <div class="guia-item">
+              <strong>3. Líneas de Emergencia</strong>
+              <p>Comunícate al 110 / 122 o acude a la FELCC / unidad policial más cercana.</p>
+            </div>
           </div>
         </div>
-      </div>
+      </section>
+    </div>
+
+    <section id="reportar" class="seccion-reporte">
+      <h2>REPORTAR CASO / ENVIAR INFORMACIÓN</h2>
+      <p class="meta-casos">Completa los datos básicos para registrar una alerta o compartir información verificable.</p>
+
+      <form id="form-reporte" class="form-reporte" novalidate>
+        <div class="campo">
+          <label for="rep-nombre">Nombre completo de la persona</label>
+          <input type="text" id="rep-nombre" placeholder="Ej. Carla Mendoza López" />
+        </div>
+
+        <div class="campo">
+          <label for="rep-edad">Edad</label>
+          <input type="number" id="rep-edad" min="1" max="120" placeholder="Ej. 16" />
+        </div>
+
+        <div class="campo">
+          <label for="rep-lugar">Ciudad o zona</label>
+          <input type="text" id="rep-lugar" placeholder="Ej. Cochabamba" />
+        </div>
+
+        <div class="campo">
+          <label for="rep-contacto">Teléfono de contacto</label>
+          <input type="text" id="rep-contacto" placeholder="Ej. 70012345 o 110 / 122" />
+        </div>
+
+        <button type="submit" class="btn-enviar-reporte">Registrar Alerta</button>
+      </form>
+
+      <div id="mensaje-validacion" class="mensaje-validacion" aria-live="polite"></div>
     </section>
   </main>
 
-  <footer class="footer">
-    <div class="contenedor">
-      <p>AlertaCiudadana — Proyecto Integrador Programación Web I (Datos de demostración)</p>
-    </div>
+  <footer>
+    <p>Proyecto Integrador PW1 — AlertaCiudadana</p>
+    <p>Integrantes: Mariana Olivera Claros</p>
   </footer>
-
-  <!-- Modal de vista previa y ficha imprimible -->
-  <div id="modalDetalle" class="modal-overlay" hidden>
-    <div class="modal-contenido" id="fichaImprimible">
-      <button type="button" class="btn-cerrar-modal no-imprimir" id="btnCerrarModal" aria-label="Cerrar">×</button>
-      <p class="modal-etiqueta" id="modalEstado">BÚSQUEDA ACTIVA</p>
-      <h2 id="modalNombre">Nombre del caso</h2>
-      <div class="modal-datos">
-        <p><strong>Edad:</strong> <span id="modalEdad"></span> años</p>
-        <p><strong>Última ubicación:</strong> <span id="modalLugar"></span></p>
-        <p><strong>Contacto de referencia:</strong> <span id="modalContacto"></span></p>
-      </div>
-      <p id="modalDescripcion" class="modal-desc"></p>
-
-      <div class="modal-pie-impresion">
-        <p>Si tienes información sobre este caso, comunícate de inmediato con el número de contacto o la línea 110.</p>
-      </div>
-
-      <div class="modal-acciones no-imprimir">
-        <button type="button" class="btn btn-primario" id="btnImprimirFicha">Imprimir / Guardar PDF</button>
-        <button type="button" class="btn btn-encontrado" id="btnMarcarModal">Marcar como encontrado</button>
-      </div>
-    </div>
-  </div>
 
   <script src="main.js"></script>
 </body>
