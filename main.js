@@ -1,8 +1,8 @@
-// Elementos principales
 const gridCasos = document.getElementById('gridCasos');
 const filtroNombre = document.getElementById('filtroNombre');
+const btnBuscar = document.getElementById('btnBuscar');
 const filtroEstado = document.getElementById('filtroEstado');
-const filtroEdad = document.getElementById('filtroEdad');
+const checksEdad = document.querySelectorAll('.filtro-edad');
 const filtroLugar = document.getElementById('filtroLugar');
 const btnLimpiarFiltros = document.getElementById('btnLimpiarFiltros');
 const contadorVisibles = document.getElementById('contadorVisibles');
@@ -10,14 +10,18 @@ const contadorVisibles = document.getElementById('contadorVisibles');
 const formReporte = document.getElementById('formReporte');
 const mensajeFormulario = document.getElementById('mensajeFormulario');
 
-// Modal
 const modal = document.getElementById('modalDetalle');
 const btnCerrarModal = document.getElementById('btnCerrarModal');
 const btnImprimirFicha = document.getElementById('btnImprimirFicha');
 const btnMarcarModal = document.getElementById('btnMarcarModal');
 let tarjetaActual = null;
 
-// --- 1. Actualizar contadores en vivo ---
+function clasificarEdad(edad) {
+  if (edad <= 17) return 'menor';
+  if (edad <= 59) return 'adulto';
+  return 'mayor';
+}
+
 function actualizarContadores() {
   const tarjetas = document.querySelectorAll('.tarjeta-caso');
   let activos = 0;
@@ -25,8 +29,8 @@ function actualizarContadores() {
   let visibles = 0;
 
   tarjetas.forEach((tarjeta) => {
-    const estado = (tarjeta.dataset.estado || '').toLowerCase();
-    if (estado.includes('encontrado')) {
+    const estado = (tarjeta.dataset.estado || '').toUpperCase();
+    if (estado.includes('ENCONTRADO')) {
       encontrados++;
     } else {
       activos++;
@@ -42,183 +46,163 @@ function actualizarContadores() {
   contadorVisibles.textContent = `Mostrando ${visibles} de ${tarjetas.length} caso(s)`;
 }
 
-// --- 2. Filtrado dinámico ---
 function aplicarFiltros() {
   const textoNombre = filtroNombre.value.trim().toLowerCase();
-  const estadoSel = filtroEstado.value;
-  const edadSel = filtroEdad.value;
+  const estadoSel = filtroEstado.value.toUpperCase();
   const textoLugar = filtroLugar.value.trim().toLowerCase();
+  const edadesMarcadas = Array.from(checksEdad)
+    .filter((chk) => chk.checked)
+    .map((chk) => chk.value);
 
   const tarjetas = document.querySelectorAll('.tarjeta-caso');
 
   tarjetas.forEach((tarjeta) => {
     const nombre = (tarjeta.dataset.nombre || '').toLowerCase();
-    const estado = tarjeta.dataset.estado || '';
+    const estado = (tarjeta.dataset.estado || '').toUpperCase();
     const edad = parseInt(tarjeta.dataset.edad, 10) || 0;
+    const catEdad = tarjeta.dataset.categoriaEdad || clasificarEdad(edad);
     const lugar = (tarjeta.dataset.lugar || '').toLowerCase();
 
-    const coincideNombre = !textoNombre || nombre.includes(textoNombre);
-    const coincideEstado = !estadoSel || estado === estadoSel;
-    const coincideLugar = !textoLugar || lugar.includes(textoLugar);
+    const okNombre = !textoNombre || nombre.includes(textoNombre);
+    const okEstado = !estadoSel || estado === estadoSel;
+    const okLugar = !textoLugar || lugar.includes(textoLugar);
+    const okEdad = edadesMarcadas.length === 0 || edadesMarcadas.includes(catEdad);
 
-    let coincideEdad = true;
-    if (edadSel === 'nino') coincideEdad = edad <= 12;
-    if (edadSel === 'joven') coincideEdad = edad >= 13 && edad <= 25;
-    if (edadSel === 'adulto') coincideEdad = edad >= 26;
-
-    if (coincideNombre && coincideEstado && coincideLugar && coincideEdad) {
-      tarjeta.style.display = '';
-    } else {
-      tarjeta.style.display = 'none';
-    }
+    tarjeta.style.display = okNombre && okEstado && okLugar && okEdad ? '' : 'none';
   });
 
   actualizarContadores();
 }
 
-[filtroNombre, filtroLugar].forEach((input) =>
-  input.addEventListener('input', aplicarFiltros)
-);
-[filtroEstado, filtroEdad].forEach((select) =>
-  select.addEventListener('change', aplicarFiltros)
-);
+[filtroNombre, filtroLugar].forEach((el) => el.addEventListener('input', aplicarFiltros));
+btnBuscar.addEventListener('click', aplicarFiltros);
+filtroEstado.addEventListener('change', aplicarFiltros);
+checksEdad.forEach((chk) => chk.addEventListener('change', aplicarFiltros));
 
 btnLimpiarFiltros.addEventListener('click', () => {
   filtroNombre.value = '';
   filtroEstado.value = '';
-  filtroEdad.value = '';
   filtroLugar.value = '';
+  checksEdad.forEach((chk) => (chk.checked = false));
   aplicarFiltros();
 });
 
-// --- 3. Marcar como encontrado ---
 function marcarComoEncontrado(tarjeta) {
-  tarjeta.dataset.estado = 'Encontrado';
+  tarjeta.dataset.estado = 'ENCONTRADO';
   tarjeta.classList.add('es-encontrado');
 
-  const etiqueta = tarjeta.querySelector('.etiqueta');
-  if (etiqueta) {
-    etiqueta.textContent = 'Encontrado';
-    etiqueta.classList.remove('estado-activo');
-    etiqueta.classList.add('estado-encontrado');
+  const badge = tarjeta.querySelector('.badge-estado');
+  if (badge) {
+    badge.textContent = 'ENCONTRADO';
+    badge.classList.remove('badge-activo');
+    badge.classList.add('badge-encontrado');
   }
 
-  const btnTarjeta = tarjeta.querySelector('.btn-marcar-encontrado');
-  if (btnTarjeta) {
-    btnTarjeta.textContent = 'Encontrado';
-    btnTarjeta.disabled = true;
+  const btn = tarjeta.querySelector('.btn-marcar-encontrado');
+  if (btn) {
+    btn.textContent = 'Encontrado';
+    btn.disabled = true;
   }
 
   aplicarFiltros();
 }
 
-// --- 4. Abrir modal de vista previa / ficha imprimible ---
 function abrirDetalle(tarjeta) {
   tarjetaActual = tarjeta;
-  const esEncontrado = tarjeta.dataset.estado === 'Encontrado';
+  const esEncontrado = (tarjeta.dataset.estado || '').toUpperCase() === 'ENCONTRADO';
 
-  document.getElementById('modalNombre').textContent = tarjeta.dataset.nombre || 'Sin nombre';
-  document.getElementById('modalEdad').textContent = tarjeta.dataset.edad || '-';
-  document.getElementById('modalLugar').textContent = tarjeta.dataset.lugar || '-';
-  document.getElementById('modalContacto').textContent = tarjeta.dataset.contacto || 'Línea 110';
-  document.getElementById('modalDescripcion').textContent =
-    tarjeta.dataset.descripcion || 'Si tienes información sobre este caso, comunícate de inmediato.';
+  document.getElementById('modalNombre').textContent = tarjeta.dataset.nombre || '';
+  document.getElementById('modalEdad').textContent = tarjeta.dataset.edad || '';
+  document.getElementById('modalLugar').textContent = tarjeta.dataset.lugar || '';
+  document.getElementById('modalContacto').textContent = tarjeta.dataset.contacto || '';
+  document.getElementById('modalDescripcion').textContent = tarjeta.dataset.descripcion || '';
 
-  const badgeModal = document.getElementById('modalEstado');
-  badgeModal.textContent = esEncontrado ? 'ENCONTRADO' : 'BÚSQUEDA ACTIVA';
-  badgeModal.classList.toggle('encontrado', esEncontrado);
+  const modalEstado = document.getElementById('modalEstado');
+  modalEstado.textContent = esEncontrado ? 'ENCONTRADO' : 'BÚSQUEDA ACTIVA';
+  modalEstado.classList.toggle('badge-encontrado', esEncontrado);
+  modalEstado.classList.toggle('badge-activo', !esEncontrado);
 
   btnMarcarModal.disabled = esEncontrado;
-  btnMarcarModal.textContent = esEncontrado ? 'Ya está encontrado' : 'Marcar como encontrado';
+  btnMarcarModal.textContent = esEncontrado ? 'Ya encontrado' : 'Marcar como encontrado';
 
   modal.hidden = false;
 }
 
-// Delegación de eventos para botones dentro de tarjetas (incluye nuevas)
 gridCasos.addEventListener('click', (e) => {
   const tarjeta = e.target.closest('.tarjeta-caso');
   if (!tarjeta) return;
 
-  if (e.target.classList.contains('btn-ver-detalle')) {
-    abrirDetalle(tarjeta);
-  }
-  if (e.target.classList.contains('btn-marcar-encontrado')) {
-    marcarComoEncontrado(tarjeta);
-  }
+  if (e.target.classList.contains('btn-ver-detalle')) abrirDetalle(tarjeta);
+  if (e.target.classList.contains('btn-marcar-encontrado')) marcarComoEncontrado(tarjeta);
 });
 
-// Acciones del modal
-btnCerrarModal.addEventListener('click', () => {
-  modal.hidden = true;
-});
-
+btnCerrarModal.addEventListener('click', () => (modal.hidden = true));
 modal.addEventListener('click', (e) => {
   if (e.target === modal) modal.hidden = true;
 });
-
-btnImprimirFicha.addEventListener('click', () => {
-  window.print();
-});
-
+btnImprimirFicha.addEventListener('click', () => window.print());
 btnMarcarModal.addEventListener('click', () => {
   if (!tarjetaActual) return;
   marcarComoEncontrado(tarjetaActual);
   abrirDetalle(tarjetaActual);
 });
 
-// --- 5. Validación y alta de nuevo reporte ---
 formReporte.addEventListener('submit', (e) => {
   e.preventDefault();
 
-  const nombre = document.getElementById('repNombre').value.trim();
+  const nombre = document.getElementById('repNombre').value.trim().toUpperCase();
   const edad = parseInt(document.getElementById('repEdad').value, 10);
   const lugar = document.getElementById('repLugar').value.trim();
   const contacto = document.getElementById('repContacto').value.trim();
   const descripcion =
     document.getElementById('repDescripcion').value.trim() ||
-    'Reporte ciudadano pendiente de más detalles.';
+    `${nombre}, ${edad} años · ${lugar}. Contacto: ${contacto}.`;
 
   mensajeFormulario.hidden = false;
   mensajeFormulario.classList.remove('error', 'exito');
 
-  if (nombre.length < 3 || lugar.length < 3 || contacto.length < 6 || isNaN(edad) || edad < 1 || edad > 120) {
+  if (nombre.length < 3 || lugar.length < 3 || contacto.length < 3 || isNaN(edad) || edad < 1 || edad > 120) {
     mensajeFormulario.classList.add('error');
     mensajeFormulario.textContent =
-      'Revisa los datos: ingresa nombre y lugar válidos (mín. 3 letras), contacto (mín. 6 caracteres) y edad entre 1 y 120.';
+      'Completa nombre, ciudad/zona, contacto válidos y una edad entre 1 y 120 años.';
     return;
   }
 
-  const nuevaTarjeta = document.createElement('article');
-  nuevaTarjeta.className = 'tarjeta-caso';
-  nuevaTarjeta.dataset.nombre = nombre;
-  nuevaTarjeta.dataset.estado = 'Búsqueda Activa';
-  nuevaTarjeta.dataset.edad = String(edad);
-  nuevaTarjeta.dataset.lugar = lugar;
-  nuevaTarjeta.dataset.contacto = contacto;
-  nuevaTarjeta.dataset.descripcion = descripcion;
+  const catEdad = clasificarEdad(edad);
+  const nueva = document.createElement('article');
+  nueva.className = 'tarjeta-caso';
+  nueva.dataset.nombre = nombre;
+  nueva.dataset.estado = 'BÚSQUEDA ACTIVA';
+  nueva.dataset.edad = String(edad);
+  nueva.dataset.categoriaEdad = catEdad;
+  nueva.dataset.lugar = lugar;
+  nueva.dataset.contacto = contacto;
+  nueva.dataset.descripcion = descripcion;
 
-  nuevaTarjeta.innerHTML = `
-    <div class="tarjeta-cabecera">
-      <span class="etiqueta estado-activo">Búsqueda Activa</span>
-      <span class="edad-tag">${edad} años</span>
-    </div>
-    <h3>${nombre}</h3>
-    <p class="dato"><strong>Última ubicación:</strong> ${lugar}</p>
-    <p class="dato"><strong>Contacto:</strong> ${contacto}</p>
-    <p class="descripcion-corta">${descripcion}</p>
-    <div class="tarjeta-acciones">
-      <button type="button" class="btn btn-primario btn-sm btn-ver-detalle">Ver detalles</button>
-      <button type="button" class="btn btn-encontrado btn-sm btn-marcar-encontrado">Marcar encontrado</button>
+  nueva.innerHTML = `
+    <img
+      class="foto-caso"
+      alt="${nombre}"
+      src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='90' height='105' viewBox='0 0 90 105'><rect width='90' height='105' fill='%23dbeafe'/><circle cx='45' cy='38' r='16' fill='%231e3a8a'/><path d='M18 92c3-20 15-30 27-30s24 10 27 30' fill='%231e3a8a'/></svg>"
+    />
+    <div class="info-caso">
+      <h3>${nombre}</h3>
+      <span class="badge-estado badge-activo">BÚSQUEDA ACTIVA</span>
+      <p><strong>Edad:</strong> ${edad} años · ${lugar}</p>
+      <p><strong>Contacto:</strong> ${contacto}</p>
+      <div class="acciones-caso">
+        <button type="button" class="btn-mini btn-azul btn-ver-detalle">Ver detalles</button>
+        <button type="button" class="btn-mini btn-verde btn-marcar-encontrado">Marcar encontrado</button>
+      </div>
     </div>
   `;
 
-  gridCasos.prepend(nuevaTarjeta);
+  gridCasos.prepend(nueva);
   formReporte.reset();
   aplicarFiltros();
 
   mensajeFormulario.classList.add('exito');
-  mensajeFormulario.textContent = `¡Alerta publicada correctamente para ${nombre}! Ya aparece en Casos activos.`;
+  mensajeFormulario.textContent = `Alerta registrada para ${nombre}.`;
 });
 
-// Inicializar contadores al cargar
 aplicarFiltros();
